@@ -233,12 +233,13 @@ onBeforeUnmount(() => {
         :src="PORTRAIT_URL"
         alt="Illustration portrait of Omonigho Kenneth Jimmy"
         format="webp"
-        width="480"
-        height="520"
-        sizes="260px sm:340px lg:410px"
+        fit="inside"
+        width="423"
+        height="633"
+        sizes="240px sm:300px lg:350px"
         loading="eager"
         fetchpriority="high"
-        class="w-[260px] sm:w-[340px] lg:w-[410px] h-auto object-contain select-none"
+        class="w-[240px] sm:w-[300px] lg:w-[350px] h-auto max-w-full object-contain select-none"
       />
     </div>
   </section>

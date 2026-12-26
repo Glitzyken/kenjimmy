@@ -1,57 +1,52 @@
 <script setup lang="ts">
-import { BRAND_GROUPS } from '~/data/brands'
-import { EXPERIENCE_TIMELINE, RESUME_SUMMARY } from '~/data/experience'
-import { buildCanonicalLink, buildSeoMeta } from '~/utils/seo'
-import { buildJsonLdScript, buildResumeJsonLd } from '~/utils/structured-data'
+import { BRAND_GROUPS } from "~/data/brands";
+import { EXPERIENCE_TIMELINE, RESUME_SUMMARY } from "~/data/experience";
+import { buildCanonicalLink, buildSeoMeta } from "~/utils/seo";
+import { buildJsonLdScript, buildResumeJsonLd } from "~/utils/structured-data";
 
-const PAGE_TITLE = 'Resume | Omonigho Kenneth Jimmy'
+const PAGE_TITLE = "Resume | Omonigho Kenneth Jimmy";
 const PAGE_DESCRIPTION =
-  'Experience, resume PDF, and technologies used by Omonigho Kenneth Jimmy — backend-heavy Product Engineer working with TypeScript, Nuxt, Nest.js, Node.js, Redis, Docker, and AWS.'
+  "Experience, resume PDF, and technologies used by Omonigho Kenneth Jimmy — backend-heavy Product Engineer working with TypeScript, Nuxt, Nest.js, Node.js, Redis, Docker, and AWS.";
 
 const GROUP_HEADINGS: Record<string, string> = {
-  frontend: 'Frontend Technologies',
-  backend: 'Backend Technologies',
-  others: 'Other Tools and Technologies',
-}
+  frontend: "Frontend Technologies",
+  backend: "Backend Technologies",
+  others: "Other Tools and Technologies",
+};
 
 useSeoMeta(
   buildSeoMeta({
     title: PAGE_TITLE,
     description: PAGE_DESCRIPTION,
-    path: '/resume/',
+    path: "/resume/",
   }),
-)
+);
 
 useHead({
-  link: [buildCanonicalLink('/resume/')],
+  link: [buildCanonicalLink("/resume/")],
   script: [
     buildJsonLdScript(
       buildResumeJsonLd(PAGE_TITLE, PAGE_DESCRIPTION),
-      'json-ld-resume',
+      "json-ld-resume",
     ),
   ],
-})
+});
 </script>
 
 <template>
   <div class="pt-4 lg:pt-6">
     <!-- Top header + Download button -->
-    <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-8">
-      <SectionHeading
-        title="Resume"
-        as="h1"
-        compact
-      />
+    <div
+      class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-8"
+    >
+      <SectionHeading title="Resume" as="h1" compact />
 
       <a
         href="/resume.pdf"
         download
         class="inline-flex items-center justify-center gap-2.5 self-start rounded-full bg-dark dark:bg-prime px-6 py-3 text-sm font-bold text-light dark:text-white shadow-sm hover:opacity-90 transition-opacity focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-prime"
       >
-        <AppIcon
-          name="download"
-          class="h-4 w-4 shrink-0"
-        />
+        <AppIcon name="download" class="h-4 w-4 shrink-0" />
         <span>Download Resume</span>
       </a>
     </div>
@@ -61,17 +56,16 @@ useHead({
       aria-label="Summary"
       class="rounded-md bg-light dark:bg-dark px-6 py-6 sm:px-9 sm:py-7"
     >
-      <p class="text-sm sm:text-[0.95rem] leading-[1.75] text-gray-body dark:text-gray-200 max-w-3xl">
+      <p
+        class="text-sm sm:text-[0.95rem] leading-[1.75] text-gray-body dark:text-gray-200 max-w-3xl"
+      >
         {{ RESUME_SUMMARY }}
       </p>
     </section>
 
     <!-- Experience Timeline -->
     <section class="mt-14">
-      <SectionHeading
-        title="Experience"
-        as="h2"
-      />
+      <SectionHeading title="Experience" as="h2" />
 
       <ol class="relative border-l-2 border-prime/30 ml-2 sm:ml-3 space-y-9">
         <li
@@ -84,14 +78,20 @@ useHead({
             aria-hidden="true"
           />
 
-          <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-4">
-            <h3 class="text-lg font-bold text-dark dark:text-light leading-snug">
+          <div
+            class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-4"
+          >
+            <h3
+              class="text-lg font-bold text-dark dark:text-light leading-snug"
+            >
               {{ item.company }}
               <span class="font-normal text-gray-body dark:text-gray-300">
                 — {{ item.role }}
               </span>
             </h3>
-            <p class="text-xs sm:text-sm font-medium text-secondary dark:text-secondary-light shrink-0">
+            <p
+              class="text-xs sm:text-sm font-medium text-secondary dark:text-secondary-light shrink-0"
+            >
               {{ item.period }}
             </p>
           </div>
@@ -103,11 +103,10 @@ useHead({
             {{ item.employmentType }}
           </p>
 
-          <ul class="mt-3 list-disc pl-5 space-y-1.5 text-sm sm:text-[0.95rem] leading-relaxed text-gray-body dark:text-gray-300">
-            <li
-              v-for="bullet in item.highlights"
-              :key="bullet"
-            >
+          <ul
+            class="mt-3 list-disc pl-5 space-y-1.5 text-sm sm:text-[0.95rem] leading-relaxed text-gray-body dark:text-gray-300"
+          >
+            <li v-for="bullet in item.highlights" :key="bullet">
               {{ bullet }}
             </li>
           </ul>
@@ -117,10 +116,7 @@ useHead({
 
     <!-- Tech I Use -->
     <section class="mt-14">
-      <SectionHeading
-        title="Tech I Use"
-        as="h2"
-      />
+      <SectionHeading title="Tech I Use" as="h2" />
 
       <div class="space-y-8">
         <section
@@ -131,7 +127,9 @@ useHead({
           <h3 class="sr-only">
             {{ GROUP_HEADINGS[group.id] ?? group.id }}
           </h3>
-          <p class="text-sm sm:text-base italic text-gray-body dark:text-gray-200 mb-7">
+          <p
+            class="text-sm sm:text-base italic text-gray-body dark:text-gray-200 mb-7"
+          >
             {{ group.intro }}
           </p>
 
@@ -155,12 +153,13 @@ useHead({
                 loading="lazy"
                 decoding="async"
                 class="max-h-12 max-w-12 sm:max-h-14 sm:max-w-14 object-contain grayscale opacity-85 group-hover:grayscale-0 group-hover:opacity-100 group-focus-visible:grayscale-0 group-focus-visible:opacity-100 transition-all duration-200"
-              >
+              />
               <NuxtImg
                 v-else
                 :src="brand.url"
                 alt=""
                 format="webp"
+                fit="inside"
                 width="56"
                 height="56"
                 sizes="56px"
