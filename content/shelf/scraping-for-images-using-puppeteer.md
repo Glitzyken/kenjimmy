@@ -4,8 +4,7 @@ intro: "Need to download dozens of images from a website automatically? In this 
 author: "Kenneth Jimmy"
 authorAvatar: "/images/shelf/scraping-for-images-using-puppeteer/9e28576ce3-my-illustration-head.jpg"
 date: "2020-10-16"
-tags: ["Puppeteer","Node.js"]
-cover: "/images/shelf/scraping-for-images-using-puppeteer/b481215810-scraping-for-images-using-puppeteer.jpg"
+tags: ["Puppeteer", "Node.js"]
 ---
 
 Need to download dozens of images from a website automatically? In this step-by-step Node.js tutorial, you'll use Puppeteer to navigate pages, click buttons, extract image src URLs, and save them to JSON.
@@ -18,7 +17,7 @@ Ok, that was a story of my life...well not in that way (although I am single �
 
 According to documentation, Puppeteer is a Node library that provides a high-level API to control Chromium or Chrome over the DevTools Protocol. Let me break that down in simple terms.
 
-Puppeteer is a library or module in Node.js which enables you to *perform certain actions on the web* like opening pages, navigating around a website, evaluating javascript and so much more, *automatically*. It uses Node.js and Chrome to do its wonders.
+Puppeteer is a library or module in Node.js which enables you to _perform certain actions on the web_ like opening pages, navigating around a website, evaluating javascript and so much more, _automatically_. It uses Node.js and Chrome to do its wonders.
 
 > However, there has been a recent version of Puppeteer that can allow you to use Firefox instead of Chrome.
 
@@ -46,7 +45,7 @@ We will be fetching our data from a website I usually go to read comic books. (B
 
 ## The Website
 
-The first thing you want to do is to *know what website you want to scrape from and understand how the website's elements are structured*. The former shouldn't be a problem. In our case, it's a comic website and we are trying to scrape some image `src` values. Now, how do we know how the images are structured? Let me guide you:
+The first thing you want to do is to _know what website you want to scrape from and understand how the website's elements are structured_. The former shouldn't be a problem. In our case, it's a comic website and we are trying to scrape some image `src` values. Now, how do we know how the images are structured? Let me guide you:
 
 Go to [the comic webiste](https://comicpunch.net/ "comicpunch"). You will be greeted with this interface on the homepage:
 
@@ -62,7 +61,7 @@ Now we are on the overview page. On this page, we have the list of all the issue
 
 ![Comic title overview page listing available issues](/images/shelf/scraping-for-images-using-puppeteer/5af98947d3-overview.jpg)
 
-Remember, the goal is to get to the images (or pages) of the comic title *issue*.
+Remember, the goal is to get to the images (or pages) of the comic title _issue_.
 
 To get to the "book pages" page, we must select an issue. So, let's select 'Batman The Adventures Continue 2020 Issue #1'.
 
@@ -72,7 +71,7 @@ You'll quickly notice the common pattern for navigating through the book pages o
 
 ![Comic issue page displaying book images](/images/shelf/scraping-for-images-using-puppeteer/fa60cbe05f-bookpage.jpg)
 
-I suppose that you have been observing how we routed to this page? We will instruct Puppeteer to follow the same route. And we will also tell Puppeteer how to find the right images we want. 
+I suppose that you have been observing how we routed to this page? We will instruct Puppeteer to follow the same route. And we will also tell Puppeteer how to find the right images we want.
 
 Now, let's dive into Puppeteer!
 
@@ -86,9 +85,9 @@ Pssst: you can find [this article's code on Github.](https://github.com/Glitzyke
 
 Now run:
 
-~~~javascript
+```javascript
 npm init
-~~~
+```
 
 On running that command, you will be prompted to fill in some essential information about your new project. Go ahead and do just so, skipping the ones you really don't need (I'll leave you to decide). In the end, you should have a familiar outcome like this:
 
@@ -98,11 +97,11 @@ It simply means that your project has been initialized with a package.json file 
 
 Now is the time for you to install Puppeteer. But before installing Puppeteer, you should open your project with your code editor (preferably VS Code) and create an **index.js** file on the same path level as your package.json file.
 
-Then run: 
+Then run:
 
-~~~javascript
+```javascript
 npm install puppeteer
-~~~
+```
 
 This will install Puppeteer from the NPM library. You'll also notice that it downloads a recent version of Chromium (~170MB Mac, ~282MB Linux, ~280MB Win) that is guaranteed to work with the API.
 
@@ -114,11 +113,11 @@ In the end, you should have a list of 3 files, namely, **index.js**, **package-l
 
 Now rub your palms together, for we are about to test Puppeteer for the first time! Isn't that exciting? 😃
 
-To run a test, we will use the typical example on the documentation. 
+To run a test, we will use the typical example on the documentation.
 
 Create a new **test.js** file and paste the following code inside it:
 
-~~~javascript
+```javascript
 const puppeteer = require("puppeteer");
 
 (async () => {
@@ -129,14 +128,13 @@ const puppeteer = require("puppeteer");
 
   await browser.close();
 })();
-~~~
+```
 
 Now, open your integrated terminal in VS Code by pressing ctrl (cmd) + `. Then, run:
 
-
-~~~javascript
+```javascript
 node test.js
-~~~
+```
 
 `node` is a command that is executable because you have Node.js installed on your machine. Thus, `node test.js` executes the JavaScript code (particularly Puppeteer code in this case) inside our test.js file on the Node.js runtime.
 
@@ -152,34 +150,33 @@ Now we are good to go.
 
 Inside your **index.js** file, let's require the `fs` (file system) module. This will allow you to write data fetched from the comic website into a file.
 
-
-~~~javascript
+```javascript
 const fs = require("fs");
-~~~
+```
 
 Since you are writing some data into a file, it is required of you to have already created that file. So, go ahead and create a **data.json** file.
 
 Besides the file system, we definitely need to import or require Puppeteer. The following code will do just so:
 
-~~~javascript
+```javascript
 const puppeteer = require("puppeteer");
-~~~
+```
 
 In JavaScript, there's a concept known as Immediately Invoked Function Expression (IIFE). In simple terms, an IIFE is a JavaScript function that runs as soon as it is defined. We are going to use IIFE as a wrapper around our script, which is a common way of writing Puppeteer scripts.
 
 This is how we write an IIFE:
 
-~~~javascript
+```javascript
 (async () => {
- // your code goes here...
+  // your code goes here...
 })();
-~~~
+```
 
 Note that our anonymous function is preceded by `async` key word. This is a special syntax introduced to JavaScript since ES8 to work with promises in a more comfortable fashion. It is expecting an `await` statement and we are going to supply some in a jiffy.
 
 Now, inside our IFFE, let's write a `try...catch` statement. This will help us handle errors correctly in case there was one.
 
-~~~javascript
+```javascript
 (async () => {
   try {
     // ...
@@ -187,7 +184,7 @@ Now, inside our IFFE, let's write a `try...catch` statement. This will help us h
     console.log(error);
   }
 })();
-~~~
+```
 
 All we are doing in the `catch` block is logging the `error` to the console if it caught any.
 
@@ -195,7 +192,7 @@ Now, let's write our script inside the `try` block.
 
 First, we launch Chromium in headless mode. This simply means you won't see your Chromium browser in action while it is manipulating the website. Then, open the web page we want to manipulate:
 
-~~~javascript
+```javascript
 // ...
 
 // Initialize Puppeteer
@@ -204,12 +201,12 @@ const page = await browser.newPage();
 
 // Specify comic issue page url
 await page.goto(
-      "https://comicpunch.net/readme/index.php?title=batman-the-adventures-continue-2020&chapter=1"
+  "https://comicpunch.net/readme/index.php?title=batman-the-adventures-continue-2020&chapter=1",
 );
 console.log("page has been loaded!");
 
 // ...
-~~~
+```
 
 Where did we get the URL we passed in `page.goto()`?
 
@@ -217,7 +214,7 @@ Remember the comic title page? We just have to copy one of the issue links:
 
 ![Browser address bar showing the comic issue URL](/images/shelf/scraping-for-images-using-puppeteer/15e6065aac-url-inspect.jpg)
 
-What we have just told Puppeteer to do is to launch the Chromium browser by using the `.launch()` method, and go to the URL we specified by using the `.newPage()` and `.goto()` methods. 
+What we have just told Puppeteer to do is to launch the Chromium browser by using the `.launch()` method, and go to the URL we specified by using the `.newPage()` and `.goto()` methods.
 
 What should it do next? It should click on the "Full Chapter" button on the page:
 
@@ -225,11 +222,11 @@ What should it do next? It should click on the "Full Chapter" button on the page
 
 Clicking on the "Full Chapter" button will render all the images we need on the page. And that's exactly what we want.
 
-We need a way to let Puppeteer know where the "Full Chapter" button is and click on it. Thus, we need to use `.click()`. This method expects a selector. 
+We need a way to let Puppeteer know where the "Full Chapter" button is and click on it. Thus, we need to use `.click()`. This method expects a selector.
 
 We can get the selector of any element by inspecting it on the browser. In this case, we will be targeting "button.button4", where ".button4" is the class name given to the "Full Chapter" button.
 
-~~~javascript
+```javascript
 // ...
 
 // While page is waiting for 1s, click on the 'Full Chapter' button and do the rest
@@ -238,7 +235,7 @@ await page.click("button.button4");
 console.log("'Full Chapter' button has been clicked!");
 
 // ...
-~~~
+```
 
 Oh boy! There's a line before `.click()`. Yes, we have to use `.waitFor()` and pass in 1000ms because we need a bit more time for the rest of the code to work as intended. If you want to experiment with it, go ahead and remove that line and see what happens. 😁
 
@@ -248,23 +245,23 @@ Now, let's tell Puppeteer to evaluate or compute the main task, which is to conv
 
 The `.evaluate()` accepts a function to be evaluated in the page context. So this is where we write our main code to get all image URLs with the ".comicpic" class:
 
-~~~javascript
+```javascript
 // ...
 
 const issueSrcs = await page.evaluate(() => {
-      const srcs = Array.from(
-        document.querySelectorAll(".comicpic")
-      ).map((image) => image.getAttribute("src"));
-      return srcs;
+  const srcs = Array.from(document.querySelectorAll(".comicpic")).map((image) =>
+    image.getAttribute("src"),
+  );
+  return srcs;
 });
 console.log("Page has been evaluated!");
 
 // ...
-~~~
+```
 
 Now, we have all our data stored in our "issueSrcs" variable. But we are not done yet. We need to persist the data into our **data.json** file, right? This is where we use the `fs.writeFileSync()` method:
 
-~~~javascript
+```javascript
 // ...
 
 // Persist data into data.json file
@@ -272,23 +269,22 @@ fs.writeFileSync("./data.json", JSON.stringify(issueSrcs));
 console.log("File is created!");
 
 // ...
-~~~
+```
 
 Finally, we end the Puppeteer using the `.close()` method. Otherwise? Well...😆
 
-
-~~~javascript
+```javascript
 // ...
 
 // End Puppeteer
 await browser.close();
 
 // ...
-~~~
+```
 
 In the end, your code should look like this:
 
-~~~javascript
+```javascript
 const fs = require("fs");
 const puppeteer = require("puppeteer");
 
@@ -300,7 +296,7 @@ const puppeteer = require("puppeteer");
 
     // Specify comic issue page url
     await page.goto(
-      "https://comicpunch.net/readme/index.php?title=batman-the-adventures-continue-2020&chapter=1"
+      "https://comicpunch.net/readme/index.php?title=batman-the-adventures-continue-2020&chapter=1",
     );
     console.log("page has been loaded!");
 
@@ -312,9 +308,9 @@ const puppeteer = require("puppeteer");
     // Evaluate/Compute the main task:
     // Here, we convert the Nodelist of images returned from the DOM into an array, then map each item and get the src attribute value, and store it in 'src' variable, which is therefore returned to be the value of 'issueSrcs' variable.
     const issueSrcs = await page.evaluate(() => {
-      const srcs = Array.from(
-        document.querySelectorAll(".comicpic")
-      ).map((image) => image.getAttribute("src"));
+      const srcs = Array.from(document.querySelectorAll(".comicpic")).map(
+        (image) => image.getAttribute("src"),
+      );
       return srcs;
     });
     console.log("Page has been evaluated!");
@@ -329,15 +325,15 @@ const puppeteer = require("puppeteer");
     console.log(error);
   }
 })();
-~~~
+```
 
 Cool! We are ready to try out our script. I am curious. What about you? 😃
 
 Now, in your terminal, run:
 
-~~~
+```
 node index.js
-~~~
+```
 
 And...yippy! We did it!! Yes, we successfully fetched all the comic image URLs with the class of '.comicpic' on that page and stored them in JSON format inside our **data.json** file. Great job. Well done! You just improved your IQ by 10. (obviously, that was a joke)
 

@@ -27,6 +27,7 @@ There are some ways to implement this concept on the backend and the choice is y
 
 Then, another endpoint (endpoint 2, usually the signup route) that does the following:
 Check if a token is provided in the request object
+
 - Collect the user's details including and especially the email address
 - Try to pull the record with the given token from the database from the "special" table
 - If the record does not exist, return a forbidden error

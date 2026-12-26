@@ -4,8 +4,7 @@ intro: "Inspired by synchronous and asynchronous JavaScript execution, here are 
 author: "Kenneth Jimmy"
 authorAvatar: "/images/shelf/synchronous-and-asynchronous-learning-methods/9e28576ce3-my-illustration-head.jpg"
 date: "2021-01-30"
-tags: ["junior developer","advice","javascript"]
-cover: "/images/shelf/synchronous-and-asynchronous-learning-methods/6cbf50bfc6-sync-article.jpg"
+tags: ["junior developer", "advice", "javascript"]
 ---
 
 Learning is fun. Learning improves your IQ. Learning gives you knowledge. Knowledge is power. Thankfully, we never stop learning.
@@ -28,7 +27,7 @@ Synchronous execution in JavaScript is that which executes in order – from top
 
 So, in view of the explanation above, synchronous learning is learning in sequence. For example, you scheduled to take your lessons one language at a time from simple to complex or hierarchically; HTML (then practice), CSS (then practice), JavaScript (then practice), Vue or React (then practice), PHP or Node.js (then practice), Python (then practice), etc.
 
-Whereas, asynchronous learning is learning almost simultaneously. This is ideal for students who have less time and want to learn and master their skills as quickly as possible. It can be done like this: 
+Whereas, asynchronous learning is learning almost simultaneously. This is ideal for students who have less time and want to learn and master their skills as quickly as possible. It can be done like this:
 HTML and CSS and Vanilla JavaScript (then build a project with all three skills. Meanwhile, you have already started learning PHP/Node.js), PHP/Node.js (build an API. Meanwhile, you have started learning Vue/React), Vue/React (then build a project that fetches data from your API project. Meanwhile, you have begun a Python course).
 
 So, the idea is that while you are mastering your current skill(s) with a project or two, you are also learning a new skill “asynchronously”. Basically, you don’t let the start of your next agenda be dependent on the finish of your current agenda. 😊
