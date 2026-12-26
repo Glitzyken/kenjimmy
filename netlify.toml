@@ -1,5 +1,5 @@
 [build]
   # Netlify normally installs dependencies before this runs. Agent preview builds
-  # may not, and have no pnpm on the PATH, so install through Corepack if needed.
-  command = "{ [ -x node_modules/.bin/nuxt ] || corepack pnpm install --frozen-lockfile; } && npm run generate"
+  # may not, and have no pnpm on the PATH, so pnpm is always run through Corepack.
+  command = "{ [ -x node_modules/.bin/nuxt ] || corepack pnpm install --frozen-lockfile; } && corepack pnpm generate"
   publish = "dist"
