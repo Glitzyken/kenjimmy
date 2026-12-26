@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { CONTACT_EMAIL, PORTRAIT_URL } from '~/data/site'
+import { AVAILABILITY_LABEL, CONTACT_EMAIL, PORTRAIT_URL } from '~/data/site'
 
 const { $gsap, $SplitText } = useNuxtApp()
 
@@ -62,6 +62,10 @@ onMounted(async () => {
           stagger: 0.032,
           ease: 'power2.out',
           clearProps: 'transform,opacity',
+          onComplete: () => {
+            split?.revert()
+            split = null
+          },
         },
         '-=0.12',
       )
@@ -97,13 +101,12 @@ onMounted(async () => {
       tl.from(
         portraitRef.value,
         {
-          opacity: 0,
-          y: 16,
-          scale: 0.96,
+          y: 12,
+          scale: 0.97,
           duration: 0.5,
-          clearProps: 'transform,opacity',
+          clearProps: 'transform',
         },
-        0.2,
+        0,
       )
     }
 
@@ -167,26 +170,31 @@ onBeforeUnmount(() => {
 
       <h1
         ref="nameRef"
-        class="text-5xl sm:text-[3.5rem] lg:text-[3.75rem] font-bold leading-[1.06] tracking-tight text-gray-body dark:text-light"
+        class="text-4xl sm:text-5xl lg:text-[3.4rem] font-bold leading-[1.08] tracking-tight text-gray-body dark:text-light"
       >
-        <span class="block">Omonigho</span>
-        <span class="block">K. Jimmy</span>
+        <span class="block">Omonigho</span>{{ ' ' }}<span class="block">Kenneth Jimmy</span>
       </h1>
 
-      <p
+      <div
         ref="roleRef"
-        class="mt-4 text-sm sm:text-base font-bold tracking-[0.1em] uppercase text-gray-body dark:text-gray-300"
+        class="mt-4"
       >
-        PRODUCT ENGINEER
-      </p>
+        <p class="text-sm sm:text-base font-bold tracking-[0.1em] uppercase text-gray-body dark:text-gray-300">
+          PRODUCT ENGINEER
+        </p>
+        <p class="mt-1.5 text-xs sm:text-sm font-medium text-secondary dark:text-secondary-light">
+          {{ AVAILABILITY_LABEL }}
+        </p>
+      </div>
 
       <p
         ref="bioRef"
-        class="mt-8 max-w-sm lg:max-w-[20rem] text-sm sm:text-[0.95rem] leading-relaxed text-gray-body/90 dark:text-gray-300"
+        class="mt-7 max-w-sm lg:max-w-[23rem] text-sm sm:text-[0.95rem] leading-relaxed text-gray-body/90 dark:text-gray-300"
       >
-        A.K.A Glitzyken. Software Developer from Lagos, Nigeria with rock-solid
-        experience in building complex applications with cutting-edge
-        technologies.
+        A.K.A. Glitzyken. Backend-heavy Product Engineer in Lagos, Nigeria with
+        over five years of experience building scalable web applications and
+        APIs with TypeScript, Nuxt, Nest.js, Node.js, and Redis. Available for
+        full-time or contract roles.
       </p>
 
       <!-- Round let's talk button -->
@@ -202,14 +210,16 @@ onBeforeUnmount(() => {
             class="pointer-events-none absolute inset-0 rounded-full bg-prime/45"
             aria-hidden="true"
           />
-          <img
+          <NuxtImg
             src="/images/talkButton.png"
-            alt="Let's talk"
+            alt=""
+            format="webp"
             width="86"
             height="86"
+            sizes="86px"
             loading="eager"
             class="relative z-10 h-[82px] w-[82px] rounded-full object-contain transition-transform duration-300 group-hover:scale-105"
-          >
+          />
         </a>
       </div>
     </div>
@@ -222,8 +232,10 @@ onBeforeUnmount(() => {
       <NuxtImg
         :src="PORTRAIT_URL"
         alt="Illustration portrait of Omonigho Kenneth Jimmy"
+        format="webp"
         width="480"
         height="520"
+        sizes="260px sm:340px lg:410px"
         loading="eager"
         fetchpriority="high"
         class="w-[260px] sm:w-[340px] lg:w-[410px] h-auto object-contain select-none"

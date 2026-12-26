@@ -15,10 +15,13 @@ useSectionReveal(sectionRef)
         <div class="sm:col-span-6">
           <NuxtImg
             :src="ABOUT_PHOTO_URL"
-            alt="Kenneth Jimmy wearing a Veet shirt"
+            alt="Omonigho Kenneth Jimmy wearing a Veet shirt"
+            format="webp"
             width="360"
             height="450"
+            sizes="360px sm:320px"
             loading="lazy"
+            decoding="async"
             class="w-full rounded-md object-cover aspect-[4/5] shadow-sm"
           />
         </div>
@@ -41,25 +44,10 @@ useSectionReveal(sectionRef)
           </li>
           <li class="flex items-start gap-2.5">
             <AppIcon
-              name="users"
+              name="sparkles"
               class="h-4 w-4 mt-0.5 shrink-0 text-gray-body dark:text-gray-300"
             />
-            <span>
-              Scaling
-              <a
-                href="https://spasora.xyz/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="font-bold underline underline-offset-2 hover:text-prime transition-colors"
-              >spasora.xyz</a>
-            </span>
-          </li>
-          <li class="flex items-start gap-2.5">
-            <AppIcon
-              name="seedling"
-              class="h-4 w-4 mt-0.5 shrink-0 text-gray-body dark:text-gray-300"
-            />
-            <span>Fancy Web3</span>
+            <span>Exploring Agentic AI</span>
           </li>
           <li class="flex items-start gap-2.5">
             <AppIcon
@@ -83,22 +71,22 @@ useSectionReveal(sectionRef)
 
         <div class="space-y-4 text-sm sm:text-[0.95rem] leading-[1.75] text-gray-body dark:text-gray-300">
           <p>
-            I am an exceptional software engineer with solid knowledge and
-            experience in the ever-evolving realm of technology and as a person,
-            I have a strong discipline to learn, improve, and evolve.
+            I'm a self-taught, backend-heavy Product Engineer based in Lagos,
+            Nigeria with over five years of experience across the JavaScript and
+            TypeScript ecosystem. I've independently built and deployed
+            production-grade systems for two startups, led product engineering
+            teams, and created an unofficial open-source Node.js SDK for
+            MyCover.ai.
           </p>
           <p>
-            My career has been marked by a dedication to technical excellence
-            and my expertise lies within the JavaScript ecosystem, where I've
-            honed my skills to deliver efficient and user-centric software
-            solutions. With a passion for solving complex problems, I am
-            committed to pushing the boundaries of what's possible in software
-            development.
+            My core stack includes Node.js, Nest.js, TypeScript, Nuxt (Vue.js),
+            PostgreSQL, MongoDB, Redis, Docker, and AWS. Lately, I've been
+            exploring Agentic AI and developer tooling. I'm currently available
+            for full-time or contract roles.
           </p>
           <p>
-            When I am not coding, I am either playing chess, soccer, video
-            games, or watching movies. Other times I am reading newsletters or
-            upskilling.
+            Outside of coding, I play chess, soccer, and video games, watch
+            movies, read newsletters, and keep sharpening my craft.
           </p>
         </div>
       </div>

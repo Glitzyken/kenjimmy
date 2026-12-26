@@ -1,17 +1,35 @@
 <script setup lang="ts">
-import { buildSeoMeta } from '~/utils/seo'
+import { buildCanonicalLink, buildSeoMeta } from '~/utils/seo'
+import { buildJsonLdScript, buildShelfJsonLd } from '~/utils/structured-data'
+
+const PAGE_TITLE = 'Shelf | Omonigho Kenneth Jimmy'
+const PAGE_DESCRIPTION =
+  'Technical articles and tutorials by Omonigho Kenneth Jimmy covering Redis, Prometheus, Grafana, Node.js, Nuxt.js, Vue.js, Puppeteer, and developer learning.'
 
 const { data: articles } = await useAsyncData('shelf-articles', () =>
-  queryCollection('shelf').order('date', 'DESC').all(),
+  queryCollection('shelf')
+    .select('path', 'title', 'intro', 'author', 'authorAvatar', 'date', 'tags')
+    .order('date', 'DESC')
+    .all(),
 )
 
 useSeoMeta(
   buildSeoMeta({
-    title: 'Shelf | Kenneth Jimmy',
-    description: 'Articles and technical tutorials written by Kenneth Jimmy.',
-    path: '/shelf',
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    path: '/shelf/',
   }),
 )
+
+useHead({
+  link: [buildCanonicalLink('/shelf/')],
+  script: [
+    buildJsonLdScript(
+      buildShelfJsonLd(PAGE_TITLE, PAGE_DESCRIPTION),
+      'json-ld-shelf',
+    ),
+  ],
+})
 </script>
 
 <template>

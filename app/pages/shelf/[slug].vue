@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { formatArticleDate } from '~/utils/dates'
-import { buildSeoMeta } from '~/utils/seo'
+import { buildCanonicalLink, buildSeoMeta } from '~/utils/seo'
+import { buildArticleJsonLd, buildJsonLdScript } from '~/utils/structured-data'
 import { slugifyTag } from '~/utils/tags'
 
 const route = useRoute()
@@ -24,17 +25,69 @@ const formattedDate = computed(() =>
 )
 
 const authorName = computed(() => article.value?.author || 'Kenneth Jimmy')
+const articlePath = computed(() => `/shelf/${slug.value}/`)
 
-useSeoMeta(
-  buildSeoMeta({
-    title: `${article.value.title} | Kenneth Jimmy`,
-    description: article.value.intro,
-    path: `/shelf/${slug.value}`,
-    image: article.value.cover || undefined,
+const seoMeta = computed(() => {
+  const item = article.value
+  return buildSeoMeta({
+    title: item
+      ? `${item.title} | Omonigho Kenneth Jimmy`
+      : 'Shelf | Omonigho Kenneth Jimmy',
+    description: item?.intro ?? '',
+    path: articlePath.value,
+    image: item?.cover || undefined,
+    imageAlt: item?.title,
     type: 'article',
-    publishedTime: article.value.date,
-  }),
-)
+    publishedTime: item?.date,
+    author: authorName.value,
+    tags: item?.tags ?? [],
+  })
+})
+
+useSeoMeta({
+  title: () => seoMeta.value.title,
+  description: () => seoMeta.value.description,
+  ogTitle: () => seoMeta.value.ogTitle,
+  ogDescription: () => seoMeta.value.ogDescription,
+  ogImage: () => seoMeta.value.ogImage,
+  ogImageAlt: () => seoMeta.value.ogImageAlt,
+  ogImageWidth: () => seoMeta.value.ogImageWidth,
+  ogImageHeight: () => seoMeta.value.ogImageHeight,
+  ogImageType: () => seoMeta.value.ogImageType,
+  ogUrl: () => seoMeta.value.ogUrl,
+  ogType: () => seoMeta.value.ogType,
+  ogLocale: () => seoMeta.value.ogLocale,
+  twitterCard: () => seoMeta.value.twitterCard,
+  twitterTitle: () => seoMeta.value.twitterTitle,
+  twitterDescription: () => seoMeta.value.twitterDescription,
+  twitterImage: () => seoMeta.value.twitterImage,
+  twitterImageAlt: () => seoMeta.value.twitterImageAlt,
+  twitterSite: () => seoMeta.value.twitterSite,
+  twitterCreator: () => seoMeta.value.twitterCreator,
+  articlePublishedTime: () => seoMeta.value.articlePublishedTime,
+  articleAuthor: () => seoMeta.value.articleAuthor,
+  articleTag: () => seoMeta.value.articleTag,
+})
+
+useHead(() => ({
+  link: [buildCanonicalLink(articlePath.value)],
+  script: article.value
+    ? [
+        buildJsonLdScript(
+          buildArticleJsonLd({
+            title: article.value.title,
+            description: article.value.intro,
+            slug: slug.value,
+            date: article.value.date,
+            author: authorName.value,
+            image: article.value.cover || undefined,
+            tags: article.value.tags ?? [],
+          }),
+          'json-ld-article',
+        ),
+      ]
+    : [],
+}))
 </script>
 
 <template>
@@ -47,14 +100,17 @@ useSeoMeta(
     </h1>
 
     <div class="mt-6 flex items-center gap-4">
-      <img
+      <NuxtImg
         v-if="article.authorAvatar"
         :src="article.authorAvatar"
         :alt="authorName"
+        format="webp"
         width="64"
         height="64"
+        sizes="64px"
+        decoding="async"
         class="h-16 w-16 rounded-full object-cover shrink-0 bg-light"
-      >
+      />
       <span
         v-else
         class="inline-flex h-16 w-16 items-center justify-center rounded-full bg-prime/15 text-prime font-bold text-xl shrink-0"
@@ -69,7 +125,7 @@ useSeoMeta(
         </p>
         <time
           :datetime="article.date"
-          class="text-sm text-gray-body/80 dark:text-gray-400"
+          class="text-sm text-gray-body dark:text-gray-400"
         >
           {{ formattedDate }}
         </time>
@@ -83,7 +139,7 @@ useSeoMeta(
       <NuxtLink
         v-for="tag in article.tags"
         :key="tag"
-        :to="`/shelf/topics/${slugifyTag(tag)}`"
+        :to="`/shelf/topics/${slugifyTag(tag)}/`"
         class="inline-block rounded-full bg-secondary px-3.5 py-1 text-xs font-medium uppercase tracking-wide text-white hover:bg-prime transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-prime"
       >
         {{ tag }}
@@ -94,14 +150,17 @@ useSeoMeta(
       v-if="article.cover"
       class="mt-8"
     >
-      <img
+      <NuxtImg
         :src="article.cover"
         :alt="article.title"
+        format="webp"
         width="960"
-        height="540"
+        height="480"
+        sizes="480px sm:640px md:768px"
         loading="eager"
-        class="w-full h-auto rounded-lg object-cover shadow-sm"
-      >
+        fetchpriority="high"
+        class="w-full aspect-[2/1] rounded-lg object-cover shadow-sm"
+      />
     </div>
 
     <div class="mt-9 shelf-prose">
@@ -110,7 +169,7 @@ useSeoMeta(
 
     <div class="mt-12 pt-6 border-t border-gray-200 dark:border-gray-700">
       <NuxtLink
-        to="/shelf"
+        to="/shelf/"
         class="inline-flex items-center gap-2 text-sm font-bold text-secondary dark:text-secondary-light hover:text-prime dark:hover:text-prime transition-colors"
       >
         <AppIcon

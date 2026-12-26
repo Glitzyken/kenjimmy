@@ -42,7 +42,7 @@ onBeforeUnmount(() => {
         <NuxtLink
           to="/"
           class="inline-flex items-center shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-prime rounded"
-          aria-label="Kenneth Jimmy Home"
+          aria-label="Omonigho Kenneth Jimmy Home"
         >
           <BrandLogo class="h-6 w-auto" />
         </NuxtLink>
@@ -66,7 +66,7 @@ onBeforeUnmount(() => {
         class="flex items-center gap-7"
       >
         <NuxtLink
-          to="/portfolio"
+          to="/portfolio/"
           class="nav-link-hover text-base font-medium text-gray-body dark:text-gray-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-prime rounded"
           active-class="text-prime dark:text-prime"
         >
@@ -77,7 +77,7 @@ onBeforeUnmount(() => {
           <span>Works</span>
         </NuxtLink>
         <NuxtLink
-          to="/resume"
+          to="/resume/"
           class="nav-link-hover text-base font-medium text-gray-body dark:text-gray-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-prime rounded"
           active-class="text-prime dark:text-prime"
         >
@@ -88,7 +88,7 @@ onBeforeUnmount(() => {
           <span>Resume</span>
         </NuxtLink>
         <NuxtLink
-          to="/shelf"
+          to="/shelf/"
           class="nav-link-hover text-base font-medium text-gray-body dark:text-gray-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-prime rounded"
           active-class="text-prime dark:text-prime"
         >
@@ -107,7 +107,7 @@ onBeforeUnmount(() => {
         <NuxtLink
           to="/"
           class="inline-flex items-center shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-prime rounded"
-          aria-label="Kenneth Jimmy Home"
+          aria-label="Omonigho Kenneth Jimmy Home"
         >
           <BrandLogo class="h-6 w-auto" />
         </NuxtLink>
@@ -167,7 +167,7 @@ onBeforeUnmount(() => {
             <div class="flex items-center justify-between mb-8">
               <NuxtLink
                 to="/"
-                aria-label="Kenneth Jimmy Home"
+                aria-label="Omonigho Kenneth Jimmy Home"
                 @click="closeDrawer"
               >
                 <BrandLogo class="h-6 w-auto" />
@@ -201,7 +201,7 @@ onBeforeUnmount(() => {
                 <span>Email</span>
               </a>
               <NuxtLink
-                to="/resume"
+                to="/resume/"
                 class="inline-flex items-center gap-3 text-base font-medium text-gray-body dark:text-gray-200 hover:text-prime transition-colors"
                 active-class="text-prime dark:text-prime"
                 @click="closeDrawer"
@@ -213,7 +213,7 @@ onBeforeUnmount(() => {
                 <span>Resume</span>
               </NuxtLink>
               <NuxtLink
-                to="/portfolio"
+                to="/portfolio/"
                 class="inline-flex items-center gap-3 text-base font-medium text-gray-body dark:text-gray-200 hover:text-prime transition-colors"
                 active-class="text-prime dark:text-prime"
                 @click="closeDrawer"
@@ -225,7 +225,7 @@ onBeforeUnmount(() => {
                 <span>Works</span>
               </NuxtLink>
               <NuxtLink
-                to="/shelf"
+                to="/shelf/"
                 class="inline-flex items-center gap-3 text-base font-medium text-gray-body dark:text-gray-200 hover:text-prime transition-colors"
                 active-class="text-prime dark:text-prime"
                 @click="closeDrawer"
@@ -261,6 +261,18 @@ onBeforeUnmount(() => {
             >
               <AppIcon
                 name="github"
+                class="h-5 w-5"
+              />
+            </a>
+            <a
+              :href="SOCIAL_LINKS.x"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="X"
+              class="text-gray-body dark:text-gray-200 hover:text-prime transition-colors"
+            >
+              <AppIcon
+                name="x"
                 class="h-5 w-5"
               />
             </a>

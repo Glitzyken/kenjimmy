@@ -1,6 +1,6 @@
 ---
 title: "Scraping For Images Using Puppeteer"
-intro: "Learn how to use some commonly used Puppeteer methods like .waitFor, .click, and .evaluate to do web scraping. Finally, you'll learn how to automatically save your scraped data into a file."
+intro: "Need to download dozens of images from a website automatically? In this step-by-step Node.js tutorial, you'll use Puppeteer to navigate pages, click buttons, extract image src URLs, and save them to JSON."
 author: "Kenneth Jimmy"
 authorAvatar: "/images/shelf/scraping-for-images-using-puppeteer/9e28576ce3-my-illustration-head.jpg"
 date: "2020-10-16"
@@ -8,11 +8,13 @@ tags: ["Puppeteer","Node.js"]
 cover: "/images/shelf/scraping-for-images-using-puppeteer/b481215810-scraping-for-images-using-puppeteer.jpg"
 ---
 
+Need to download dozens of images from a website automatically? In this step-by-step Node.js tutorial, you'll use Puppeteer to navigate pages, click buttons, extract image src URLs, and save them to JSON.
+
 Once a time I was searching for a partner...then I stumbled upon my beloved and, immediately, I fell in love. Then I whispered to myself with my eyes glistened with tears of joy: "My days of loneliness are finally over!" 😥
 
 Ok, that was a story of my life...well not in that way (although I am single 😅) but in a much, much different way. I was actually looking for a way to automate the boring stuff I had to do on several web pages when I stumbled upon Puppeteer. Yes...no, I am not talking about that dude who manipulates dolls, but yes, a software for browser automation!
 
-### But What Exactly Is Puppeteer?
+## But What Exactly Is Puppeteer?
 
 According to documentation, Puppeteer is a Node library that provides a high-level API to control Chromium or Chrome over the DevTools Protocol. Let me break that down in simple terms.
 
@@ -22,7 +24,7 @@ Puppeteer is a library or module in Node.js which enables you to *perform certai
 
 The relationship between the browser (Chrome) and Node.js is actually encoded in their logo as you can see below:
 
-![Img](/images/shelf/scraping-for-images-using-puppeteer/b587775ef5-diagram-of-puppeteer-definition.jpg)
+![Diagram of Puppeteer connecting Node.js and Chromium](/images/shelf/scraping-for-images-using-puppeteer/b587775ef5-diagram-of-puppeteer-definition.jpg)
 
 What I love about Puppeteer is that you can perform web scraping like a breeze. In fact, in this article, I am going to show you just how to scrape a comic website for image src URL values using Puppeteer. Cool, right? 😎
 
@@ -30,11 +32,11 @@ There's so much to talk about Puppeteer. If you are interested in learning more,
 
 Enough of the introduction. Now let's start scraping some data!
 
-### The Objective
+## The Objective
 
 How do you get the source \`src\` value of an image on the website? Simply - place your mouse pointer on the image, right-click, select 'inspect'...opens dev tool and there's your:
 
-![Img](/images/shelf/scraping-for-images-using-puppeteer/797b3f117d-src.jpg)
+![Browser DevTools showing an image src attribute](/images/shelf/scraping-for-images-using-puppeteer/797b3f117d-src.jpg)
 
 Not so much for one image right? But what if you were to repeat the same steps for…say a hundred images? That could easily become a nightmare. Trust me, I know that.
 
@@ -42,13 +44,13 @@ This is where we are going to write a script using Puppeteer to automatically do
 
 We will be fetching our data from a website I usually go to read comic books. (By the way, I love reading comic books. It’s a childhood thing…don’t worry 😉)
 
-### The Website
+## The Website
 
 The first thing you want to do is to *know what website you want to scrape from and understand how the website's elements are structured*. The former shouldn't be a problem. In our case, it's a comic website and we are trying to scrape some image `src` values. Now, how do we know how the images are structured? Let me guide you:
 
 Go to [the comic webiste](https://comicpunch.net/ "comicpunch"). You will be greeted with this interface on the homepage:
 
-![Img](/images/shelf/scraping-for-images-using-puppeteer/29e3cb1dae-home.jpg)
+![Homepage of the target comic website](/images/shelf/scraping-for-images-using-puppeteer/29e3cb1dae-home.jpg)
 
 Are those the images we want? Well, maybe for you. But we are looking for a set of images of any issue of any comic title. So we have to navigate to another page.
 
@@ -58,7 +60,7 @@ Let’s say we are targeting the ‘Batman: The Adventures Continue (2020)’ ti
 
 Now we are on the overview page. On this page, we have the list of all the issues available for that comic - ‘Batman: The Adventures Continue (2020)' in our case.
 
-![Img](/images/shelf/scraping-for-images-using-puppeteer/5af98947d3-overview.jpg)
+![Comic title overview page listing available issues](/images/shelf/scraping-for-images-using-puppeteer/5af98947d3-overview.jpg)
 
 Remember, the goal is to get to the images (or pages) of the comic title *issue*.
 
@@ -68,13 +70,13 @@ Now we are here! 😎
 
 You'll quickly notice the common pattern for navigating through the book pages on this website.
 
-![Img](/images/shelf/scraping-for-images-using-puppeteer/fa60cbe05f-bookpage.jpg)
+![Comic issue page displaying book images](/images/shelf/scraping-for-images-using-puppeteer/fa60cbe05f-bookpage.jpg)
 
 I suppose that you have been observing how we routed to this page? We will instruct Puppeteer to follow the same route. And we will also tell Puppeteer how to find the right images we want. 
 
 Now, let's dive into Puppeteer!
 
-### The Robot
+## The Robot
 
 Alright, first thing, make sure you have Node and NPM installed - Puppeteer relies heavily on those. Learn how to download Node.js installer and NPM [here](https://phoenixnap.com/kb/install-node-js-npm-on-windows "How To Install Node.Js And NPM").
 
@@ -90,7 +92,7 @@ npm init
 
 On running that command, you will be prompted to fill in some essential information about your new project. Go ahead and do just so, skipping the ones you really don't need (I'll leave you to decide). In the end, you should have a familiar outcome like this:
 
-![Img](/images/shelf/scraping-for-images-using-puppeteer/bf9bced99a-npm-init.jpg)
+![Terminal output of npm init creating package.json](/images/shelf/scraping-for-images-using-puppeteer/bf9bced99a-npm-init.jpg)
 
 It simply means that your project has been initialized with a package.json file containing all the information you passed on it earlier.
 
@@ -104,11 +106,11 @@ npm install puppeteer
 
 This will install Puppeteer from the NPM library. You'll also notice that it downloads a recent version of Chromium (~170MB Mac, ~282MB Linux, ~280MB Win) that is guaranteed to work with the API.
 
-![Img](/images/shelf/scraping-for-images-using-puppeteer/7390efd625-chromium-downloading.jpg)
+![Terminal output showing Puppeteer downloading Chromium](/images/shelf/scraping-for-images-using-puppeteer/7390efd625-chromium-downloading.jpg)
 
 In the end, you should have a list of 3 files, namely, **index.js**, **package-lock.json** and **package.json**, and a **node_modules** folder. When you open your **package.json** file, you should see a newly created object-like `dependencies` with a `"puppeteer": "<lastest version>"` pair inside.
 
-![Img](/images/shelf/scraping-for-images-using-puppeteer/a1bbfbfd0e-after-installation.jpg)
+![Project folder and package.json after installing Puppeteer](/images/shelf/scraping-for-images-using-puppeteer/a1bbfbfd0e-after-installation.jpg)
 
 Now rub your palms together, for we are about to test Puppeteer for the first time! Isn't that exciting? 😃
 
@@ -142,11 +144,11 @@ I won't explain what each line of code is doing in our test.js file because I ju
 
 On running that command, you should see an image file with a screenshot of my website's home page in size 800×600px.
 
-![Img](/images/shelf/scraping-for-images-using-puppeteer/e64cf771e9-the-screenshot.jpg)
+![Screenshot captured by Puppeteer of the website homepage](/images/shelf/scraping-for-images-using-puppeteer/e64cf771e9-the-screenshot.jpg)
 
 Now we are good to go.
 
-### Scraping For Image Srcs Values Using Puppeteer
+## Scraping For Image Srcs Values Using Puppeteer
 
 Inside your **index.js** file, let's require the `fs` (file system) module. This will allow you to write data fetched from the comic website into a file.
 
@@ -213,13 +215,13 @@ Where did we get the URL we passed in `page.goto()`?
 
 Remember the comic title page? We just have to copy one of the issue links:
 
-![Img](/images/shelf/scraping-for-images-using-puppeteer/15e6065aac-url-inspect.jpg)
+![Browser address bar showing the comic issue URL](/images/shelf/scraping-for-images-using-puppeteer/15e6065aac-url-inspect.jpg)
 
 What we have just told Puppeteer to do is to launch the Chromium browser by using the `.launch()` method, and go to the URL we specified by using the `.newPage()` and `.goto()` methods. 
 
 What should it do next? It should click on the "Full Chapter" button on the page:
 
-![Img](/images/shelf/scraping-for-images-using-puppeteer/353117681e-full-chap-btn-01.jpg)
+![Full Chapter button on the comic issue page](/images/shelf/scraping-for-images-using-puppeteer/353117681e-full-chap-btn-01.jpg)
 
 Clicking on the "Full Chapter" button will render all the images we need on the page. And that's exactly what we want.
 
@@ -341,9 +343,9 @@ And...yippy! We did it!! Yes, we successfully fetched all the comic image URLs w
 
 You should see something like this when you open your **data.json** file:
 
-![Img](/images/shelf/scraping-for-images-using-puppeteer/3612041da2-datadotjson.jpg)
+![Scraped image URLs saved inside data.json](/images/shelf/scraping-for-images-using-puppeteer/3612041da2-datadotjson.jpg)
 
-### Conclusion
+## Conclusion
 
 The Puppeteer is a great tool for web automation and even web testing. Most things that you can do manually in the browser can be done using Puppeteer!
 

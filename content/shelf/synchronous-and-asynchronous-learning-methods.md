@@ -1,6 +1,6 @@
 ---
-title: "Sync and Async Learning"
-intro: "You are probably looking for the best learning styles or you may already have your own that works fine for you. If so, then you probably don’t need another modus operandi…or do you?"
+title: "Sync vs. Async Learning: How Junior Developers Can Learn Faster"
+intro: "Inspired by synchronous and asynchronous JavaScript execution, here are two practical study strategies to help junior developers balance theory and real projects."
 author: "Kenneth Jimmy"
 authorAvatar: "/images/shelf/synchronous-and-asynchronous-learning-methods/9e28576ce3-my-illustration-head.jpg"
 date: "2021-01-30"
@@ -20,7 +20,7 @@ From my end, I have tried several learning methods rather than rely on one. And 
 
 Well, as a junior developer, you definitely have a lot to learn as well as to practice in order to master your skills before or while venturing into a profession. If you have more learning time at your disposal, then you probably don’t need an asynchronous method of learning…just continue cruising with the default method. Otherwise, you might want to try the async learning method instead.
 
-### But what are sync and async learning? 🤔
+## But what are sync and async learning? 🤔
 
 These terms are based on JavaScript terms for how code lines are being executed in a codebase. Please, note that I am only making up these terms in connection to learning styles.
 

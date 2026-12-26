@@ -3,8 +3,7 @@
     viewBox="0 0 490 218"
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
-    role="img"
-    aria-label="KEN logo"
+    aria-hidden="true"
   >
     <polygon
       points="0,109 102,0 144,0 50,109 144,218 102,218"

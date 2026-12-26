@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { DEFAULT_DESCRIPTION, DEFAULT_TITLE } from '~/data/site'
-import { buildSeoMeta } from '~/utils/seo'
+import { buildCanonicalLink, buildSeoMeta } from '~/utils/seo'
+import { buildHomeJsonLd, buildJsonLdScript } from '~/utils/structured-data'
 
 useSeoMeta(
   buildSeoMeta({
@@ -9,6 +10,11 @@ useSeoMeta(
     path: '/',
   }),
 )
+
+useHead({
+  link: [buildCanonicalLink('/')],
+  script: [buildJsonLdScript(buildHomeJsonLd(), 'json-ld-home')],
+})
 </script>
 
 <template>

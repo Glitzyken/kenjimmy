@@ -32,14 +32,14 @@ import { SOCIAL_LINKS } from '~/data/site'
       />
     </a>
     <a
-      :href="SOCIAL_LINKS.twitter"
+      :href="SOCIAL_LINKS.x"
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Twitter profile"
+      aria-label="X profile"
       class="text-gray-body dark:text-gray-300 hover:text-prime dark:hover:text-prime hover:scale-110 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-prime rounded"
     >
       <AppIcon
-        name="twitter"
+        name="x"
         class="h-5 w-5"
       />
     </a>

@@ -7,7 +7,7 @@ const currentYear = new Date().getFullYear()
     <div class="flex flex-col sm:flex-row items-center justify-between gap-6 pb-6">
       <NuxtLink
         to="/"
-        aria-label="Kenneth Jimmy Home"
+        aria-label="Omonigho Kenneth Jimmy Home"
         class="shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-prime rounded"
       >
         <BrandLogo class="h-5 w-auto" />
@@ -18,19 +18,19 @@ const currentYear = new Date().getFullYear()
         class="flex items-center gap-8 text-xs font-medium tracking-wider uppercase text-gray-body dark:text-gray-300"
       >
         <NuxtLink
-          to="/portfolio"
+          to="/portfolio/"
           class="nav-link-hover"
         >
           Works
         </NuxtLink>
         <NuxtLink
-          to="/resume"
+          to="/resume/"
           class="nav-link-hover"
         >
           Resume
         </NuxtLink>
         <NuxtLink
-          to="/shelf"
+          to="/shelf/"
           class="nav-link-hover"
         >
           Shelf

@@ -130,9 +130,15 @@
 .shelf-prose p a,
 .shelf-prose li a,
 .shelf-prose blockquote a {
-  color: var(--color-prime);
+  color: #c0392b;
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+.dark .shelf-prose p a,
+.dark .shelf-prose li a,
+.dark .shelf-prose blockquote a {
+  color: #f48c82;
 }
 
 .shelf-prose p a:hover,

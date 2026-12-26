@@ -121,7 +121,7 @@ onBeforeUnmount(() => {
           class="mt-10 self-center lg:self-start lg:ml-8"
         >
           <AnimatedButton
-            to="/portfolio"
+            to="/portfolio/"
             label="SEE MY WORKS"
           />
         </div>
@@ -137,14 +137,17 @@ onBeforeUnmount(() => {
           ref="layer4Ref"
           class="absolute inset-0 z-10 -translate-x-[17%] -translate-y-[21%]"
         >
-          <img
+          <NuxtImg
             src="/images/illustrations/illustration-04.png"
             alt=""
+            format="webp"
             width="470"
             height="470"
+            sizes="470px"
             loading="lazy"
+            decoding="async"
             class="h-full w-full object-contain"
-          >
+          />
         </div>
 
         <!-- Layer 5: Top-right smiley UI window -->
@@ -152,14 +155,17 @@ onBeforeUnmount(() => {
           ref="layer5Ref"
           class="absolute inset-0 z-10 translate-x-[23%] -translate-y-[18%]"
         >
-          <img
+          <NuxtImg
             src="/images/illustrations/illustration-05.png"
             alt=""
+            format="webp"
             width="470"
             height="470"
+            sizes="470px"
             loading="lazy"
+            decoding="async"
             class="h-full w-full object-contain"
-          >
+          />
         </div>
 
         <!-- Layer 3: Monitor screen with code -->
@@ -167,14 +173,17 @@ onBeforeUnmount(() => {
           ref="layer3Ref"
           class="absolute inset-0 z-20 -translate-y-[4%]"
         >
-          <img
+          <NuxtImg
             src="/images/illustrations/illustration-03.png"
             alt=""
+            format="webp"
             width="470"
             height="470"
+            sizes="470px"
             loading="lazy"
+            decoding="async"
             class="h-full w-full object-contain"
-          >
+          />
         </div>
 
         <!-- Layer 6: Mid-left browser card -->
@@ -182,14 +191,17 @@ onBeforeUnmount(() => {
           ref="layer6Ref"
           class="absolute inset-0 z-30 -translate-x-[19%] translate-y-[1%]"
         >
-          <img
+          <NuxtImg
             src="/images/illustrations/illustration-06.png"
             alt=""
+            format="webp"
             width="470"
             height="470"
+            sizes="470px"
             loading="lazy"
+            decoding="async"
             class="h-full w-full object-contain"
-          >
+          />
         </div>
 
         <!-- Layer 7: Mid-right mini window -->
@@ -197,14 +209,17 @@ onBeforeUnmount(() => {
           ref="layer7Ref"
           class="absolute inset-0 z-30 translate-x-[22%] translate-y-[2%]"
         >
-          <img
+          <NuxtImg
             src="/images/illustrations/illustration-07.png"
             alt=""
+            format="webp"
             width="470"
             height="470"
+            sizes="470px"
             loading="lazy"
+            decoding="async"
             class="h-full w-full object-contain"
-          >
+          />
         </div>
 
         <!-- Layer 2: Desk and mug -->
@@ -212,14 +227,17 @@ onBeforeUnmount(() => {
           ref="layer2Ref"
           class="absolute inset-0 z-40"
         >
-          <img
+          <NuxtImg
             src="/images/illustrations/illustration-02.png"
             alt=""
+            format="webp"
             width="470"
             height="470"
+            sizes="470px"
             loading="lazy"
+            decoding="async"
             class="h-full w-full object-contain"
-          >
+          />
         </div>
 
         <!-- Layer 1: Developer sitting in chair (always visible first) -->
@@ -227,14 +245,17 @@ onBeforeUnmount(() => {
           ref="layer1Ref"
           class="absolute inset-0 z-50"
         >
-          <img
+          <NuxtImg
             src="/images/illustrations/illustration-01.png"
             alt=""
+            format="webp"
             width="470"
             height="470"
+            sizes="470px"
             loading="lazy"
+            decoding="async"
             class="h-full w-full object-contain"
-          >
+          />
         </div>
       </div>
     </div>

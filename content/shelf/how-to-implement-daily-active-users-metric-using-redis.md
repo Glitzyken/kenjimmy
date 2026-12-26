@@ -1,6 +1,6 @@
 ---
-title: "Prometheus + Redis = 💘"
-intro: "Redis is a potent tool that can be leveraged almost anywhere in your web applications. Let's learn how to implement daily active user metrics using Redis."
+title: "Track Daily Active Users with Redis, Prometheus, and Grafana in Node.js"
+intro: "Learn how to count unique daily active users in Node.js without bloating your database by combining Prometheus gauges, Redis TTL caching, and Grafana."
 author: "Kenneth Jimmy"
 authorAvatar: "/images/shelf/how-to-implement-daily-active-users-metric-using-redis/9e28576ce3-my-illustration-head.jpg"
 date: "2022-07-01"
@@ -80,7 +80,7 @@ After successfully installing Redis, open your terminal and execute the followin
 
 That should result in an output that looks like this:
 
-![Img](/images/shelf/how-to-implement-daily-active-users-metric-using-redis/b5ba598b24-redis-server.png)
+![Redis server startup output in terminal](/images/shelf/how-to-implement-daily-active-users-metric-using-redis/b5ba598b24-redis-server.png)
 
 If you get an error, then you probably don’t have Redis installed or, for Windows users, you are not on a WSL terminal. Make sure to install Redis following the installation guide [here](https://redis.io/docs/getting-started/ "Redis installation guide"). And if you are on Windows, make sure to open your WSL terminal. Then, try the command again.
 
@@ -94,7 +94,7 @@ Now, while the Redis server is running, open up a new terminal and execute the f
 
 This should open a command prompt pointing to `127.0.0.1:6379`.
 
-![Img](/images/shelf/how-to-implement-daily-active-users-metric-using-redis/eee53f6b65-prompt-localhost.png)
+![Redis CLI prompt connected to 127.0.0.1:6379](/images/shelf/how-to-implement-daily-active-users-metric-using-redis/eee53f6b65-prompt-localhost.png)
 
 Now, let’s play around with some Redis commands. Type and execute the following command to get all keys matching a pattern.
 
@@ -144,7 +144,7 @@ That should return `(integer) 1` denoting that it was successfully deleted. But 
 
 `TTL` stands for “Time To Live”. It requires the name of the key to which it should ascertain how much time it is set to live. Executing the above code again and again will produce different output as the time to live for the key (name) is counting down. Once it gets to -2, it means the key is gone.
 
-##Prometheus
+## Prometheus
 
 As mentioned earlier, I will focus only on the part of the Prometheus code where the metric logic is implemented. When implementing Prometheus, I usually create a `metrics.js` file where I define my metrics. Copy and paste the following code snippet into your metrics file:
 
@@ -178,7 +178,7 @@ All right, that’s just my opinion. But, however you designed your authenticati
 
 This would create a new gauge metric with the name `my_daily_active_users` and some labels (`year`, `month`, and `day`) with a cumulative sample value of 1.
 
-##Redis
+## Redis
 
 We can’t rely on our current implementation without the help of Redis because the sample value will keep increasing every time the same user uses a protected route and the `dailyActiveUsersGauge` metric is invoked. That would produce an inaccurate result at the end of the day. So, let’s use Redis to cache the user’s `id`.
 
@@ -312,13 +312,13 @@ Briefly explaining the code:
 
 The above implementation will make sure that we have an accurate daily users count as the counter will only increase if there is a new user or new key thanks to Redis.
 
-##Grafana
+## Grafana
 
 On your Grafana dashboard, create a new panel and structure the Prometheus metrics browser like this:
 
-![Img](/images/shelf/how-to-implement-daily-active-users-metric-using-redis/3e2410adb4-grafana.png)
+![Grafana dashboard Prometheus metrics panel for daily active users](/images/shelf/how-to-implement-daily-active-users-metric-using-redis/3e2410adb4-grafana.png)
 
-##Conclusion
+## Conclusion
 
 Redis is a potent tool that can be leveraged almost anywhere in your web applications. Hopefully, this text has been helpful and more importantly an eye-opener to the power of Redis.
 

@@ -4,7 +4,7 @@
       I cook with these ingredients 👉
     </p>
     <AnimatedButton
-      to="/resume"
+      to="/resume/"
       label="MY RESUME"
     />
   </div>
