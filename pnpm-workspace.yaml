@@ -1,0 +1,5 @@
+allowBuilds:
+  esbuild: true
+permissions:
+  vue-router:
+    skills: true

@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "nuxt": { "serverUrl": "https://nuxt.com/mcp" }
+  }
+}
