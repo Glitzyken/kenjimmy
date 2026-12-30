@@ -1,40 +1,39 @@
 <script setup lang="ts">
-import { AVAILABILITY_LABEL, CONTACT_EMAIL, PORTRAIT_URL } from '~/data/site'
+import { AVAILABILITY_LABEL, CONTACT_EMAIL, PORTRAIT_URL } from "~/data/site";
 
-const { $gsap, $SplitText } = useNuxtApp()
+const { $gsap, $SplitText } = useNuxtApp();
 
-const heroRef = ref<HTMLElement | null>(null)
-const calloutRef = ref<HTMLElement | null>(null)
-const nameRef = ref<HTMLElement | null>(null)
-const roleRef = ref<HTMLElement | null>(null)
-const bioRef = ref<HTMLElement | null>(null)
-const talkBtnRef = ref<HTMLElement | null>(null)
-const talkRingRef = ref<HTMLElement | null>(null)
-const portraitRef = ref<HTMLElement | null>(null)
+const heroRef = ref<HTMLElement | null>(null);
+const calloutRef = ref<HTMLElement | null>(null);
+const nameRef = ref<HTMLElement | null>(null);
+const roleRef = ref<HTMLElement | null>(null);
+const bioRef = ref<HTMLElement | null>(null);
+const talkBtnRef = ref<HTMLElement | null>(null);
+const talkRingRef = ref<HTMLElement | null>(null);
+const portraitRef = ref<HTMLElement | null>(null);
 
-let ctx: gsap.Context | null = null
-let split: { revert: () => void } | null = null
-let disposed = false
+let ctx: gsap.Context | null = null;
+let split: { revert: () => void } | null = null;
+let disposed = false;
 
 onMounted(async () => {
-  if (!heroRef.value || !$gsap || !$SplitText) return
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  if (!heroRef.value || !$gsap || !$SplitText) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   // Wait for Roboto to load before splitting characters to avoid layout shift
   if (document.fonts?.ready) {
     try {
-      await document.fonts.ready
-    }
-    catch {
+      await document.fonts.ready;
+    } catch {
       // Proceed even if font readiness promise rejects
     }
   }
-  if (disposed || !heroRef.value) return
+  if (disposed || !heroRef.value) return;
 
   ctx = $gsap.context(() => {
     const tl = $gsap.timeline({
-      defaults: { ease: 'power3.out' },
-    })
+      defaults: { ease: "power3.out" },
+    });
 
     if (calloutRef.value) {
       tl.from(calloutRef.value, {
@@ -42,17 +41,17 @@ onMounted(async () => {
         opacity: 0,
         y: 10,
         duration: 0.4,
-        ease: 'back.out(1.8)',
-        clearProps: 'transform,opacity',
-      })
+        ease: "back.out(1.8)",
+        clearProps: "transform,opacity",
+      });
     }
 
     if (nameRef.value) {
       const instance = $SplitText.create(nameRef.value, {
-        type: 'words,chars',
-        aria: 'auto',
-      })
-      split = instance
+        type: "words,chars",
+        aria: "auto",
+      });
+      split = instance;
       tl.from(
         instance.chars,
         {
@@ -60,15 +59,15 @@ onMounted(async () => {
           y: 14,
           duration: 0.42,
           stagger: 0.032,
-          ease: 'power2.out',
-          clearProps: 'transform,opacity',
+          ease: "power2.out",
+          clearProps: "transform,opacity",
           onComplete: () => {
-            split?.revert()
-            split = null
+            split?.revert();
+            split = null;
           },
         },
-        '-=0.12',
-      )
+        "-=0.12",
+      );
     }
 
     if (roleRef.value) {
@@ -78,10 +77,10 @@ onMounted(async () => {
           opacity: 0,
           y: 12,
           duration: 0.35,
-          clearProps: 'transform,opacity',
+          clearProps: "transform,opacity",
         },
-        '-=0.28',
-      )
+        "-=0.28",
+      );
     }
 
     if (bioRef.value) {
@@ -91,10 +90,10 @@ onMounted(async () => {
           opacity: 0,
           y: 16,
           duration: 0.4,
-          clearProps: 'transform,opacity',
+          clearProps: "transform,opacity",
         },
-        '-=0.2',
-      )
+        "-=0.2",
+      );
     }
 
     if (portraitRef.value) {
@@ -104,10 +103,10 @@ onMounted(async () => {
           y: 12,
           scale: 0.97,
           duration: 0.5,
-          clearProps: 'transform',
+          clearProps: "transform",
         },
         0,
-      )
+      );
     }
 
     if (talkBtnRef.value) {
@@ -118,11 +117,11 @@ onMounted(async () => {
           scale: 0.6,
           rotation: -14,
           duration: 0.55,
-          ease: 'elastic.out(1, 0.5)',
-          clearProps: 'transform,opacity',
+          ease: "elastic.out(1, 0.5)",
+          clearProps: "transform,opacity",
         },
-        '-=0.15',
-      )
+        "-=0.15",
+      );
     }
 
     if (talkRingRef.value) {
@@ -133,20 +132,20 @@ onMounted(async () => {
           duration: 1.4,
           repeat: -1,
           yoyo: true,
-          ease: 'sine.inOut',
-        })
-      })
+          ease: "sine.inOut",
+        });
+      });
     }
-  }, heroRef.value)
-})
+  }, heroRef.value);
+});
 
 onBeforeUnmount(() => {
-  disposed = true
-  ctx?.revert()
-  split?.revert()
-  ctx = null
-  split = null
-})
+  disposed = true;
+  ctx?.revert();
+  split?.revert();
+  ctx = null;
+  split = null;
+});
 </script>
 
 <template>
@@ -155,7 +154,9 @@ onBeforeUnmount(() => {
     class="pt-4 sm:pt-8 lg:pt-10 pb-16 lg:pb-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center"
   >
     <!-- Copy column -->
-    <div class="lg:col-span-6 flex flex-col items-center lg:items-start text-center lg:text-left lg:pl-6">
+    <div
+      class="lg:col-span-6 flex flex-col items-center lg:items-start text-center lg:text-left lg:pl-6"
+    >
       <!-- Speech bubble -->
       <div
         ref="calloutRef"
@@ -172,17 +173,19 @@ onBeforeUnmount(() => {
         ref="nameRef"
         class="text-4xl sm:text-5xl lg:text-[3.4rem] font-bold leading-[1.08] tracking-tight text-gray-body dark:text-light"
       >
-        <span class="block">Omonigho</span>{{ ' ' }}<span class="block">Kenneth Jimmy</span>
+        <span class="block">Omonigho</span>{{ " "
+        }}<span class="block">Kenneth Jimmy</span>
       </h1>
 
-      <div
-        ref="roleRef"
-        class="mt-4"
-      >
-        <p class="text-sm sm:text-base font-bold tracking-[0.1em] uppercase text-gray-body dark:text-gray-300">
+      <div ref="roleRef" class="mt-4">
+        <p
+          class="text-sm sm:text-base font-bold tracking-[0.1em] uppercase text-gray-body dark:text-gray-300"
+        >
           PRODUCT ENGINEER
         </p>
-        <p class="mt-1.5 text-xs sm:text-sm font-medium text-secondary dark:text-secondary-light">
+        <p
+          class="mt-1.5 text-xs sm:text-sm font-medium text-secondary dark:text-secondary-light"
+        >
           {{ AVAILABILITY_LABEL }}
         </p>
       </div>
@@ -233,7 +236,6 @@ onBeforeUnmount(() => {
         :src="PORTRAIT_URL"
         alt="Illustration portrait of Omonigho Kenneth Jimmy"
         format="webp"
-        fit="inside"
         width="423"
         height="633"
         sizes="240px sm:300px lg:350px"

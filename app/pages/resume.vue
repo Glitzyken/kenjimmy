@@ -159,13 +159,11 @@ useHead({
                 :src="brand.url"
                 alt=""
                 format="webp"
-                fit="inside"
                 width="56"
-                height="56"
                 sizes="56px"
                 loading="lazy"
                 decoding="async"
-                class="max-h-12 max-w-12 sm:max-h-14 sm:max-w-14 object-contain grayscale opacity-85 group-hover:grayscale-0 group-hover:opacity-100 group-focus-visible:grayscale-0 group-focus-visible:opacity-100 transition-all duration-200"
+                class="w-auto h-auto max-h-12 max-w-12 sm:max-h-14 sm:max-w-14 object-contain grayscale opacity-85 group-hover:grayscale-0 group-hover:opacity-100 group-focus-visible:grayscale-0 group-focus-visible:opacity-100 transition-all duration-200"
               />
             </a>
           </div>

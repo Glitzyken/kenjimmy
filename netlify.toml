@@ -3,3 +3,9 @@
   # may not, and have no pnpm on the PATH, so pnpm is always run through Corepack.
   command = "{ [ -x node_modules/.bin/nuxt ] || corepack pnpm install --frozen-lockfile; } && corepack pnpm generate"
   publish = "dist"
+
+[images]
+  remote_images = [
+    "https://res\\.cloudinary\\.com/dwa1jtluu/.*",
+    "https://cdn\\.cdnlogo\\.com/.*",
+  ]
